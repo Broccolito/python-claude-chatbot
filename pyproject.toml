@@ -1,0 +1,60 @@
+[project]
+name = "claude-streamlit-chatbot"
+version = "1.0.0"
+description = "A Streamlit chatbot powered by Claude API with MCP tool capabilities"
+requires-python = ">=3.8.1"
+
+dependencies = [
+    "streamlit>=1.28.0",
+    "anthropic>=0.7.0",
+    "requests>=2.31.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "black>=23.0.0",
+    "flake8>=5.0.0",
+    "mypy>=1.0.0",
+]
+web-search = [
+    "googlesearch-python>=1.2.3",
+    "duckduckgo-search>=3.9.0",
+]
+enhanced-tools = [
+    "beautifulsoup4>=4.12.0",
+    "pandas>=2.0.0",
+    "numpy>=1.24.0",
+    "matplotlib>=3.7.0",
+    "seaborn>=0.12.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.black]
+line-length = 88
+target-version = ['py38']
+include = '\.pyi?$'
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+python_classes = "Test*"
+python_functions = "test_*"
+
+[dependency-groups]
+dev = [
+    "black>=24.8.0",
+    "flake8>=7.1.2",
+    "mypy>=1.14.1",
+    "pyinstaller>=6.15.0",
+    "pytest>=8.3.5",
+]
+
